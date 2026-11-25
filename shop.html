@@ -213,6 +213,19 @@
     /* Nach dem Drop: das Drop-/Newsletter-Panel am Handy ausblenden.
        Die Newsletter-Anmeldung gibt es weiter unten auf der Seite. */
     body.normalbetrieb .hero-drop{ display:none; }
+    /* Dafuer bekommt das Handy die schmale Drop-Zeile unter dem Claim. */
+    body.normalbetrieb .drop-zeile[data-an="1"]{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+      margin-top:var(--s3);
+      padding:9px 13px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+      font-size:12.5px; letter-spacing:.6px; text-transform:uppercase;
+      font-weight:700; color:var(--text); text-decoration:none;
+    }
+    body.normalbetrieb .drop-zeile .dz-cta{
+      color:var(--accent); font-weight:700;
+    }
   }
 
   /* ---------- Handy: Foto freihalten ----------
@@ -738,6 +751,15 @@
     transition:border-color .2s ease, color .2s ease;
   }
   .collection-back-btn:hover{ border-color:var(--text); }
+
+  /* Produktname ist ein echter Link (damit Google den Kacheln folgen kann),
+     soll aber genauso aussehen wie vorher. */
+  .product .name a,
+  .product .name a:visited{ color:inherit; text-decoration:none; }
+  .product .name a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* Drop-Zeile: nur am Handy, nur wenn ein Termin ansteht. */
+  .drop-zeile{ display:none; }
 
   /* ---------- Newsletter (die Conversion-Bühne der Seite) ---------- */
   .newsletter{
@@ -2100,6 +2122,10 @@ const I18N = {
     teaser_label:'Ein Vorgeschmack auf den ersten Drop', teaser_note:'Alle Stücke gehen am Drop-Tag gleichzeitig online.',
     teaser_label_live:'Gerade im Archiv', teaser_note_live:'Jedes Teil gibt es nur einmal &ndash; weg ist weg.',
     drop_kicker:'Archiv im Aufbau', drop_kicker_normal:'Neuer Drop · Jede Woche',
+    drop_kicker_naechster:'Nächster Drop', dz_label:'Nächster Drop', dz_cta:'zuerst sehen',
+    wochentage:'Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag',
+    wochentage_kurz:'So|Mo|Di|Mi|Do|Fr|Sa',
+    monate:'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember',
     drop_headline_prefix:'Erster Drop', drop_termin:'Samstag, 21. November', drop_headline_normal:'Jede Woche<br>neue Unikate',
     drop_sub:'Melde dich kostenlos für den Newsletter an und sieh jeden Drop zuerst — bevor die Unikate öffentlich online gehen.',
     drop_sub_normal:'Frisch kuratiert · streng limitiert · kein Restock.',
@@ -2172,6 +2198,10 @@ const I18N = {
     teaser_label:'A first look at the opening drop', teaser_note:'Every piece goes live at the same moment on drop day.',
     teaser_label_live:'Currently in the archive', teaser_note_live:'Every piece exists once &ndash; once it is gone, it is gone.',
     drop_kicker:'Archive in the making', drop_kicker_normal:'New drop · every week',
+    drop_kicker_naechster:'Next drop', dz_label:'Next drop', dz_cta:'see it first',
+    wochentage:'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
+    wochentage_kurz:'Sun|Mon|Tue|Wed|Thu|Fri|Sat',
+    monate:'January|February|March|April|May|June|July|August|September|October|November|December',
     drop_headline_prefix:'First drop', drop_termin:'Saturday, 21 November', drop_headline_normal:'New pieces<br>every week',
     drop_sub:'Sign up for the free newsletter and see every drop first — before the pieces go public online.',
     drop_sub_normal:'Freshly curated · strictly limited · no restock.',
@@ -2316,6 +2346,13 @@ document.addEventListener('DOMContentLoaded', function(){
       <p class="eyebrow" data-i18n="hero_eyebrow">Kuratiertes adidas-Archiv — Deutschland</p>
       <h1 class="hero-claim" data-i18n="hero_claim">Gebraucht. Geprüft. Deins.</h1>
       <p class="hero-beleg" data-i18n="hero_beleg">Von mir geprüft, in cm gemessen und einzeln fotografiert. <b>Jedes Teil 1 von 1.</b></p>
+      <!-- Nur am Handy: schmale Drop-Zeile. Am Laptop steht der Termin im
+           Hero-Panel rechts, dort waere die Zeile doppelt. -->
+      <a class="drop-zeile" id="dropZeile" href="#newsletter" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="dz-text" id="dropZeileText"></span>
+        <span class="dz-cta" data-i18n="dz_cta">zuerst sehen</span>
+      </a>
       <div class="hero-teaser" id="heroTeaser" hidden>
         <p class="hero-teaser-label" data-i18n="teaser_label">Ein Vorgeschmack auf den ersten Drop</p>
         <div class="hero-teaser-track-wrap"><div class="hero-teaser-track" id="heroTeaserGrid"></div></div>
@@ -2404,6 +2441,15 @@ document.addEventListener('DOMContentLoaded', function(){
   // +01:00 = deutsche Winterzeit (MEZ, ab Ende Okt.). Im Sommer waere es +02:00.
   const DROP_DATE_ISO = '2026-11-21T19:00:00+01:00';
 
+  /* ---------- Naechster Drop ----------
+     Der EINE Ort, an dem der Termin gepflegt wird. Laptop: Countdown im
+     Hero-Panel. Handy: schmale Zeile unter dem Claim.
+     Steht gerade keiner an: auf '' setzen - dann zeigt das Panel wieder
+     "Jede Woche neue Unikate" und die Handy-Zeile bleibt aus. */
+  const NAECHSTER_DROP = '2026-12-06T19:00:00+01:00';
+  const NAECHSTER_DROP_MS = NAECHSTER_DROP ? new Date(NAECHSTER_DROP).getTime() : NaN;
+  const DROP_STEHT_AN = isFinite(NAECHSTER_DROP_MS) && Date.now() < NAECHSTER_DROP_MS;
+
   /* ---------- Zeitschalter ----------
      Vor dem Termin zeigt die Seite Countdown und Anmeldung, die Artikel
      bleiben aus. Ab dem Termin erscheinen sie von selbst - es muss niemand
@@ -2429,9 +2475,33 @@ document.addEventListener('DOMContentLoaded', function(){
     var kicker   = document.getElementById('heroDropKicker');
     var headline = document.getElementById('heroDropHeadline');
     var sub      = document.getElementById('heroDropSub');
-    if(kicker)   kicker.innerHTML = '<span class="pulse" aria-hidden="true"></span>' + t('drop_kicker_normal');
-    if(headline) headline.innerHTML = t('drop_headline_normal');
-    if(sub)      sub.textContent = t('drop_sub_normal');
+    if(DROP_STEHT_AN){
+      // Es steht ein Termin an -> Panel zeigt ihn, Countdown laeuft darunter.
+      var d = new Date(NAECHSTER_DROP_MS);
+      var wochentage = t('wochentage').split('|');
+      var monate     = t('monate').split('|');
+      var terminText = wochentage[d.getDay()] + '<br>' + d.getDate() + '.\u00a0' + monate[d.getMonth()];
+      if(kicker)   kicker.innerHTML = '<span class="pulse" aria-hidden="true"></span>' + t('drop_kicker_naechster');
+      if(headline) headline.innerHTML = terminText;
+      if(sub)      sub.textContent = t('drop_sub');
+      var panel = document.querySelector('.hero-drop');
+      if(panel) panel.setAttribute('aria-label', t('drop_kicker_naechster') + ' ' + terminText.replace('<br>', ' '));
+
+      // Handy: schmale Zeile, weil das Panel dort ausgeblendet ist.
+      var zeile = document.getElementById('dropZeile');
+      var ztext = document.getElementById('dropZeileText');
+      if(zeile && ztext){
+        var kurz = t('wochentage_kurz').split('|')[d.getDay()];
+        var uhr  = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+        ztext.textContent = t('dz_label') + ' \u00b7 ' + kurz + ' ' + d.getDate() + '.' + (d.getMonth()+1) + '. \u00b7 ' + uhr;
+        zeile.hidden = false;
+        zeile.setAttribute('data-an', '1');
+      }
+    } else {
+      if(kicker)   kicker.innerHTML = '<span class="pulse" aria-hidden="true"></span>' + t('drop_kicker_normal');
+      if(headline) headline.innerHTML = t('drop_headline_normal');
+      if(sub)      sub.textContent = t('drop_sub_normal');
+    }
 
   })();
 
@@ -2439,10 +2509,12 @@ document.addEventListener('DOMContentLoaded', function(){
      Läuft nur im Aufbau-Modus. Zählt live auf DROP_DATE_ISO herunter; ist der
      Termin erreicht, wird stattdessen "Der erste Drop ist da" angezeigt. */
   (function initCountdown(){
-    if(!AUFBAU_MODUS) return;
+    // Aufbau: bis zum ersten Drop. Normalbetrieb: bis zum naechsten Termin.
+    var zielISO = AUFBAU_MODUS ? DROP_DATE_ISO : (DROP_STEHT_AN ? NAECHSTER_DROP : null);
+    if(!zielISO) return;
     var cd = document.getElementById('heroCountdown');
     if(!cd) return;
-    var target = new Date(DROP_DATE_ISO).getTime();
+    var target = new Date(zielISO).getTime();
     if(isNaN(target)) return;   // ungültiges Datum -> Countdown bleibt aus
     var dEl = document.getElementById('cdDays');
     var hEl = document.getElementById('cdHours');
@@ -2997,7 +3069,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <div class="tile-meta"><span class="tile-no">No. ${no}</span><span class="tile-cat">${escapeHtml(catLabel)}</span></div>
           <div class="product-img">${tagsHtml}${imgContent}${stamp}</div>
           <div class="product-info">
-            <h3 class="name">${escapeHtml(p.name || '')}</h3>
+            <h3 class="name"><a class="name-link" href="product.html?id=${encodeURIComponent(rep.id)}">${escapeHtml(p.name || '')}</a></h3>
             ${metaHtml}
             <div class="info-buy">
               <div class="price">${priceHtml}</div>
@@ -3512,6 +3584,9 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('.product').forEach(productEl => {
     productEl.addEventListener('click', (e) => {
       if(e.target.closest('.add-btn')) return;
+      // Echter Link im Namen: den laesst man den Browser machen (Mittelklick,
+      // "in neuem Tab oeffnen", Strg+Klick funktionieren dann wie gewohnt).
+      if(e.target.closest('a')){ merkeStelle(); return; }
       merkeStelle();
       window.location.href = 'product.html?id=' + encodeURIComponent(productEl.dataset.id);
     });
