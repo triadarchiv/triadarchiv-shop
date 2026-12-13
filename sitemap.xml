@@ -1,12 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://triadarchiv.de/</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://triadarchiv.de/shop.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://triadarchiv.de/versand.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://triadarchiv.de/agb.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://triadarchiv.de/widerruf.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://triadarchiv.de/datenschutz.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://triadarchiv.de/impressum.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://triadarchiv.de/shop.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://triadarchiv.de/versand.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/agb.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/widerruf.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/datenschutz.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/impressum.html</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797181838814_0_b7d1c3</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797181745638_0_715ce9</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797181529744_0_dc8cfa</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797181159796_0_d0177f</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797181066140_0_0e6990</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797180837397_0_ef4bec</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797180475756_0_20aedc</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797180176934_0_cc9646</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797166725769_0_d5c6fe</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797166586165_0_221417</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797166359082_0_0745b5</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797166211450_0_3a4779</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797166081409_0_df5e61</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797165908545_0_5e2f59</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797159283988_0_860924</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797159130836_0_dccff4</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797159006669_0_5c8a4d</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797158861096_0_f53a6d</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797158859930_0_d717f7</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157914477_0_01ad6b</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157706336_0_bfa6f2</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157529847_0_188676</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157357716_0_acb9d4</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157243793_0_da42ec</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797157047352_0_3a2588</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797156941068_0_a670be</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797156787425_0_2e2e73</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triadarchiv.de/product.html?id=p_1797156214288_0_d66e80</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://triadarchiv.de/product.html?id=p_1795273970637_0_1e368a</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://triadarchiv.de/product.html?id=p_1795273817269_0_85f834</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://triadarchiv.de/product.html?id=p_1795273542605_0_b3a2be</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
